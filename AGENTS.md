@@ -33,6 +33,7 @@ Astro 7 static CV site (single page, zero client-side JS). Content, layout, and 
 
 - Node 22.23.4+ required (README); `.mise.toml`, `.nvmrc`, and the Dockerfile use Node 26.
 - Dependency updates come via Renovate (semantic-commit PR titles, grouped non-major updates) — don't hand-edit `package-lock.json`.
+- Renovate's `npmrc` sets `allow-remote=all` because npm 12 misclassifies `@tailwindcss/oxide-wasm32-wasi` as a remote package and breaks lockfile updates ([npm/cli#9800](https://github.com/npm/cli/issues/9800)).
 
 ## Related repositories
 
