@@ -24,14 +24,14 @@ Astro 7 static CV site (single page, zero client-side JS). Content, layout, and 
 
 ## Docker / Nginx
 
-- Multi-stage `Dockerfile`: `node:24-alpine` builds the site, nginx (alpine) serves `dist/`.
+- Multi-stage `Dockerfile`: `node:26-alpine` builds the site, nginx (alpine) serves `dist/`.
 - `docker-compose.yml` runs the **published image** `zhukdi/dzhuk-cv:latest` (port 8080→80) — it does not build local changes. To test locally, build manually: `docker build -t zhukdi/dzhuk-cv:latest .`
 - `nginx/nginx.conf` includes `nginx/security-headers.conf` inside every `location` on purpose: nginx `add_header` directives in a location suppress all inherited headers. New locations must include it too.
 - `error_page 404 /404.html` maps to `src/pages/404.astro` — don't rename or remove that page, or nginx 404s break.
 
 ## Notes
 
-- Node 22+ required (README); Dockerfile uses Node 24.
+- Node 22+ required (README); `.mise.toml` and the Dockerfile use Node 26.
 - Dependency updates come via Renovate (semantic-commit PR titles, grouped non-major updates) — don't hand-edit `package-lock.json`.
 
 ## Related repositories
