@@ -16,6 +16,8 @@
 
   "labels": ["dependencies"],
 
+  "npmrc": "allow-remote=all\n",
+
   "minimumReleaseAge": "3 days",
 
   "prHourlyLimit": 5,
@@ -24,7 +26,7 @@
   "packageRules": [
     {
       "description": "Group all non-major updates into a single maintenance PR",
-      "matchPackagePatterns": ["*"],
+      "matchPackageNames": ["*"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-non-major"
