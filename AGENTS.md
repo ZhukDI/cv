@@ -19,7 +19,7 @@ Astro 7 static CV site (single page, zero client-side JS). Content, layout, and 
 
 ## Deployment
 
-- **Production = Cloudflare Pages**, connected to the GitHub repo: every push/merge to `main` automatically builds and deploys prod; PRs get preview builds (the `Cloudflare Pages` check). There is no separate release step — don't be surprised that merging to `main` changes the live site.
+- **Production = Cloudflare Pages**, connected to the GitHub repo: every push/merge to `main` automatically builds and deploys prod; PRs get preview builds (the `Cloudflare Pages` check). There is no separate release step — don't be surprised that merging to `main` changes the live site. Cloudflare reads `.nvmrc` for the build's Node version (it ignores `.mise.toml` and the Dockerfile), so keep all three in sync.
 - Docker/nginx below is a **self-hosted alternative**, not the production path.
 
 ## Docker / Nginx
@@ -31,7 +31,7 @@ Astro 7 static CV site (single page, zero client-side JS). Content, layout, and 
 
 ## Notes
 
-- Node 22+ required (README); `.mise.toml` and the Dockerfile use Node 26.
+- Node 22.23.4+ required (README); `.mise.toml`, `.nvmrc`, and the Dockerfile use Node 26.
 - Dependency updates come via Renovate (semantic-commit PR titles, grouped non-major updates) — don't hand-edit `package-lock.json`.
 
 ## Related repositories

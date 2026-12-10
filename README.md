@@ -47,7 +47,7 @@ A print-ready CV/resume template for Astro. Your whole CV lives in one typed con
 
 ### Prerequisites
 
-- Node.js 22.12+
+- Node.js 22.23.4+
 
 ### Installation
 
